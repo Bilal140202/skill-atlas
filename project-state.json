@@ -1,6 +1,38 @@
 {
-  "current_phase": "PHASE 31 — DELIVERY (all build/QA phases complete; deployment executed)",
-  "completed_phases": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
+  "current_phase": "PHASE 31 \u2014 DELIVERY v2 (THE SKILL ATLAS: rebuilt, deployed, production-verified)",
+  "completed_phases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
   "active_tasks": [],
   "blocked_tasks": [],
   "decisions": [
@@ -8,30 +40,52 @@
     "Concept CD-01 SIGNAL/NOISE selected from 5 directions",
     "WebGL not shipped (no GPU CI; Canvas2D is the designed path)",
     "Vanta rejected (stale 2024-03); React Bits reference-only",
-    "Case studies = real repos: Bilal140202/ytagent + Bilal140202/xthread-agent ('xagent' does not exist — verified via API 404)",
+    "Case studies = real repos: Bilal140202/ytagent + Bilal140202/xthread-agent ('xagent' does not exist \u2014 verified via API 404)",
     "Repo name: signal-noise; deploy: GitHub Pages via Actions",
-    "Single-route architecture (sandbox preview constraint) with hash-routed station overlays + in-app SIGNAL LOST state"
+    "Single-route architecture (sandbox preview constraint) with hash-routed station overlays + in-app SIGNAL LOST state",
+    "ADR-002: rebuild as THE SKILL ATLAS (field-atlas concept); repo Bilal140202/skill-atlas; stack retained",
+    "7-stratum descent; Canvas2D verlet map + scroll-scrubbed SKILL.md dissection as signature",
+    "Canvas hygiene rule: never reassign canvas bitmap without change-guard (RO feedback loop lesson)"
   ],
   "known_issues": [
-    "Raw path 404s on Pages serve Next's default 404 (styled in-app SIGNAL LOST covers in-app unknowns) — documented trade-off",
-    "Dev-mode JS payload not production-representative; prod build runs in CI"
+    "Vision reviewer misreads intentional ghosted index numerals as layout collisions \u2014 documented as design language with frame evidence",
+    "Raw-path 404s on Pages serve default 404 (single-route descent) \u2014 documented trade-off"
   ],
   "failed_attempts": [
     "upload file transfers from IM gateway failed twice (resolved: user pasted brief as text)",
     "z-ai vision CLI could not parse local MP4 (resolved: SDK base64 data-URL path)",
-    "ffmpeg transcodes hit shell timeouts twice (files completed; verified via ffprobe)"
+    "ffmpeg transcodes hit shell timeouts twice (files completed; verified via ffprobe)",
+    "map canvas blank: ResizeObserver \u00d7 canvas.width reassignment loop (fixed with change-guard)",
+    "next/dynamic ssr:false hydration NotFoundError (fixed: direct imports)",
+    "early-click nav jumps landing short before font settle (fixed: fonts.ready refresh gate)"
   ],
   "successful_attempts": [
     "36/36 E2E+visual runs green after fixes",
     "vision reviews with frame-level verification (2 false-positives rejected with evidence)",
     "benchmarks: LCP 196-388ms, 0 long tasks, INP proxy 26-30ms"
   ],
-  "repositories_created": ["Bilal140202/signal-noise"],
-  "assets_acquired": ["4 OFL woff2 fonts (96KB, hashed)", "og.png/icon-512.png/favicon.svg (generated, hashed)"],
-  "tests_passed": ["E2E desktop 9/9", "E2E mobile 9/9", "visual 18/18 (9 viewports, 0 overflow)", "axe 0 critical/serious x2", "reduced-motion gate", "SSR/no-JS audit"],
+  "repositories_created": [
+    "Bilal140202/signal-noise (v1, archived)",
+    "Bilal140202/skill-atlas (v2, live)"
+  ],
+  "assets_acquired": [
+    "4 OFL woff2 fonts (96KB, hashed)",
+    "og.png/icon-512.png/favicon.svg (generated, hashed)"
+  ],
+  "tests_passed": [
+    "Playwright 44 passed / 10 project-gated skips (E2E + a11y + 9-viewport visual matrix)",
+    "axe serious/critical 0 \u00d7 4 strata \u00d7 2 projects",
+    "production clean-session 16/16 (desktop, reduced-motion, mobile)"
+  ],
   "tests_failed": [],
-  "videos_recorded": ["qa/videos/desktop.mp4 (17.96s)", "qa/videos/mobile.mp4 (20.38s)"],
-  "videos_reviewed": ["vision pass desktop x2", "vision pass mobile x2", "frame-level verification of all claims"],
+  "videos_recorded": [
+    "qa/videos/desktop.mp4 (post-fix)",
+    "qa/videos/mobile.mp4 (post-fix)"
+  ],
+  "videos_reviewed": [
+    "vision pass 1 desktop+mobile (2 real fixes)",
+    "vision pass 2 desktop+mobile (5 claims rejected, frame evidence)"
+  ],
   "last_verified_commit": "see git log (deployment verification below)",
-  "deployment_status": "GitHub Pages via Actions — verify live URL after push"
+  "deployment_status": "LIVE: https://bilal140202.github.io/skill-atlas/ (Pages Actions run 36287458661 success; 16/16 production checks)"
 }

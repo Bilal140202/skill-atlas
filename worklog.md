@@ -60,3 +60,29 @@ Stage Summary:
 - DELIVERED: https://bilal140202.github.io/signal-noise/ (repo: https://github.com/Bilal140202/signal-noise)
 - All P0/P1 closed; no-JS safe; reduced-motion safe; a11y verified; performance measured
 - Key evidence: qa/final-qa-report.md, qa/video-review-*.md, qa/production-verification.json, benchmarks/results.json
+
+---
+Task ID: 2-v2 (full rebuild cycle)
+Agent: main (Super Z)
+Task: Rebuild after user verdict "generic portfolio" → THE SKILL ATLAS; new research targets (5 user-named repos); ship + deploy
+
+Work Log:
+- Upload paste failed again (gateway) → worked from prior spec + new message targets
+- Researched 5 user-named repos via GitHub API (all real, verified): NVIDIA/SkillSpector ★18,379, reticlehq/reticle ★893, JayPokale/Chisle ★564, ibelick/ui-skills ★9,150, dmmulroy/anti-slop ★4,977 → research/skills-ecosystem-v2.md
+- Post-mortem of CD-01 (generic-portfolio skeleton) → 5 new directions → D-5 FIELD ATLAS selected → research/creative-direction-v2.md + ADR-002
+- New concept: 7-stratum single descent (cover/thesis/map/anatomy/specimens/notes/colophon), ink-and-paper field-atlas design system (bone/ink/acid/infrared, radius 0), Space Grotesk + JetBrains Mono + Instrument Serif Italic (OFL, 6 woff2 ~119KB)
+- Rebuilt src: atlas.ts data layer (7 verified specimens), ContourField (ridge-line Canvas2D), AtlasMap (verlet force physics, drag/hover/click + dossier), Anatomy (scroll-scrubbed exploded SKILL.md — signature moment), 7 dossier spreads, FieldNotes, Colophon, reticle cursor, grain
+- DEBUGGED: map canvas painted zero pixels — root cause: ResizeObserver fired ~2.5×/frame and every resize() reassigned canvas.width (bitmap reset). Fix: guarded bitmap assignment + absolute canvas in fixed-height track. (138 resizes/56 ticks → stable)
+- DEBUGGED: next/dynamic ssr:false hydration NotFoundError → direct imports
+- DEBUGGED: early-click nav jumps landing short → fonts.ready → ScrollTrigger.refresh gate
+- QA: rewrote e2e/visual/a11y suites → 44 passed / 10 skipped (project-gated). axe serious/critical = 0 after fixes: ticker aria (×2), metrics dl structure, chip contrast (bg-infrared + ink text), cite-not-footer, dim text ≥ /70, watermark ≥ 3:1, FieldNotes chip wrap (320px overflow 0)
+- Assets: regenerated og.png/icon-512/favicon.svg (atlas identity)
+- Benchmarks (dev floor): LCP 160–344ms, FCP 160–344ms, 0 long tasks >50ms, INP proxy 21–28ms, mobile 4×CPU FCP 580ms
+- Videos: desktop.mp4 + mobile.mp4 re-captured after fixes; vision review pass 1 → 2 real fixes (node visibility; edge emphasis on touch) + rejected claims; pass 2 → 5 claims ALL rejected with ffmpeg frame evidence (mid-reveal frames, watermark design, scripted instant-jump). Evidence: qa/video-review-*.md addenda
+- Deploy: repo Bilal140202/skill-atlas created; Pages via Actions (build_type=workflow) → run 36287458661 success → https://bilal140202.github.io/skill-atlas/ 200
+- Clean-session production verification: 16/16 (desktop, reduced-motion, mobile; zero console errors)
+
+Stage Summary:
+- DELIVERED: https://bilal140202.github.io/skill-atlas/ (repo: https://github.com/Bilal140202/skill-atlas)
+- Concept: THE SKILL ATLAS — seven specimens from the agent-skills ecosystem, five collected + two authored by Bilal
+- All gates: content verified, a11y AA, reduced-motion, no-JS SSR plates, 9-viewport matrix, production 16/16

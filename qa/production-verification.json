@@ -1,16 +1,89 @@
 {
-  "url": "https://bilal140202.github.io/signal-noise/",
-  "time": "2026-09-24T07:52:16.398Z",
-  "checks": {
-    "title": "SIGNAL/NOISE — Bilal Ansari, Creative Engineer",
-    "h1": "SIGNAL FROM\nNOISE.",
-    "canvas": true,
-    "bootGone": true,
-    "liveStatusAfterScroll": "Station 03 — signal-noise",
-    "overlayTitle": "xthread-agent.",
-    "mobileH1": "SIGNAL FROM\nNOISE.",
-    "mobileMenuOpen": true,
-    "pageErrors": 0
-  },
-  "errors": []
+  "date": "2026-09-27T02:06:54.107Z",
+  "url": "https://bilal140202.github.io/skill-atlas/",
+  "checks": [
+    {
+      "name": "page 200",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "cover title",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ticker dated",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "thesis numbers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "source stamped",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "map canvas painted",
+      "pass": true,
+      "detail": "6133 ink samples"
+    },
+    {
+      "name": "map jump descends",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "specimen stars",
+      "pass": true,
+      "detail": "18,379"
+    },
+    {
+      "name": "repo link",
+      "pass": true,
+      "detail": "https://github.com/NVIDIA/SkillSpector"
+    },
+    {
+      "name": "field notes authored",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "colophon register",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "zero console/page errors",
+      "pass": true,
+      "detail": "0 errors"
+    },
+    {
+      "name": "reduced motion: ticker static",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "name": "reduced motion: anatomy plate visible",
+      "pass": true,
+      "detail": "opacity 1"
+    },
+    {
+      "name": "mobile: no horizontal overflow",
+      "pass": true,
+      "detail": "0px"
+    },
+    {
+      "name": "mobile: map painted",
+      "pass": true,
+      "detail": "3678 samples"
+    }
+  ],
+  "errors": [],
+  "passed": 16,
+  "failed": 0
 }
