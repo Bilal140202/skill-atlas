@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+/* ============================================================
+   THE SKILL ATLAS — Design tokens (SINGLE SOURCE OF TRUTH)
+   Research refs: research/creative-direction-v2.md, ADR-002
+   Ink-and-paper field atlas: bone / ink / acid / infrared.
+   Radius 0 everywhere. Hairlines 1px. No shadows. No gradients.
+   ============================================================ */
+
+@theme inline {
+  --color-background: var(--atlas-bg);
+  --color-foreground: var(--atlas-fg);
+  --color-paper: var(--atlas-paper);
+  --color-paper-hi: var(--atlas-paper-hi);
+  --color-ink: var(--atlas-ink);
+  --color-ink-soft: var(--atlas-ink-soft);
+  --color-graphite: var(--atlas-graphite);
+  --color-acid: var(--atlas-acid);
+  --color-infrared: var(--atlas-infrared);
+  --color-line: var(--atlas-line);
+  --color-line-invert: var(--atlas-line-invert);
+
+  --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jbmono), ui-monospace, "SFMono-Regular", monospace;
+  --font-serifit: var(--font-serifit), Georgia, serif;
+
+  --radius-DEFAULT: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+}
+
+:root {
+  --atlas-paper: #eae7de;
+  --atlas-paper-hi: #f3f1e9;
+  --atlas-ink: #131311;
+  --atlas-ink-soft: #2b2b27;
+  --atlas-graphite: #79766c;
+  --atlas-acid: #d7ff3f;
+  --atlas-infrared: #ff4b1f;
+  --atlas-bg: var(--atlas-paper);
+  --atlas-fg: var(--atlas-ink);
+  --atlas-line: rgba(19, 19, 17, 0.16);
+  --atlas-line-invert: rgba(234, 231, 222, 0.18);
+  --atlas-invert: 0; /* 1 = ink stratum (dark) */
+}
+
+/* ---------- base ---------- */
+
+* {
+  border-color: var(--atlas-line);
+}
+
+html {
+  scroll-behavior: auto; /* Lenis owns smoothing; reduced path uses jump */
+}
+
+html.lenis-active,
+html.lenis-active body {
+  height: auto;
+}
+
+body {
+  background: var(--atlas-bg);
+  color: var(--atlas-fg);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  transition: background-color 0.5s ease;
+}
+
+::selection {
+  background: var(--atlas-acid);
+  color: var(--atlas-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--atlas-infrared);
+  outline-offset: 3px;
+  border-radius: 0;
+}
+
+/* ---------- atlas typography ---------- */
+
+.atlas-display {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.atlas-serif {
+  font-family: var(--font-serifit);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.atlas-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.atlas-index {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  letter-spacing: -0.05em;
+  line-height: 0.8;
+}
+
+/* ---------- hairline rules & grid ---------- */
+
+.rule-t { border-top: 1px solid var(--atlas-line); }
+.rule-b { border-bottom: 1px solid var(--atlas-line); }
+.rule-l { border-left: 1px solid var(--atlas-line); }
+.rule-r { border-right: 1px solid var(--atlas-line); }
+
+.invert .rule-t, .invert .rule-b, .invert .rule-l, .invert .rule-r {
+  border-color: var(--atlas-line-invert);
+}
+
+/* ---------- stratum inversion (bg morph) ---------- */
+
+.stratum-invert {
+  --atlas-bg: var(--atlas-ink);
+  --atlas-fg: var(--atlas-paper);
+  background: var(--atlas-bg);
+  color: var(--atlas-fg);
+}
+
+/* ---------- reticle cursor ---------- */
+
+@media (pointer: fine) {
+  .reticle-on,
+  .reticle-on * {
+    cursor: none !important;
+  }
+}
+
+.reticle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  will-change: transform;
+  mix-blend-mode: difference;
+}
+
+.reticle[data-mode="drag"] { mix-blend-mode: normal; }
+
+/* ---------- marquee ---------- */
+
+@keyframes atlas-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: atlas-marquee 42s linear infinite;
+}
+
+/* ---------- reveal primitives ---------- */
+
+.rv-line {
+  display: block;
+  overflow: hidden;
+}
+
+.rv-line > span {
+  display: block;
+  transform: translateY(110%);
+}
+
+.js-anim .rv-line.is-in > span {
+  transform: translateY(0);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rv-fade {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.js-anim .rv-fade.is-in {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* clip wipe for dossier media */
+.rv-wipe {
+  clip-path: inset(0 100% 0 0);
+}
+
+.js-anim .rv-wipe.is-in {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ---------- reduced motion: everything instant & visible ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .rv-line > span { transform: none !important; transition: none !important; }
+  .rv-fade { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .rv-wipe { clip-path: none !important; transition: none !important; }
+  body { transition: none; }
+  .reticle { display: none !important; }
+  .reticle-on, .reticle-on * { cursor: auto !important; }
+}
+
+html:not(.js-anim) .rv-line > span { transform: none; }
+html:not(.js-anim) .rv-fade { opacity: 1; transform: none; }
+html:not(.js-anim) .rv-wipe { clip-path: none; }
+
+/* ---------- anatomy (stratum 03) static fallbacks ---------- */
+
+.anat-spacer {
+  height: 460vh;
+}
+
+/* no-JS and reduced-motion: present the fully exploded plate */
+html:not(.js-anim) .anat-spacer {
+  height: auto;
+  padding: 4rem 0;
+}
+
+html:not(.js-anim) .anat-note { opacity: 1 !important; }
+html:not(.js-anim) .anat-wire { transform: scaleX(1) !important; }
+html:not(.js-anim) .anat-progress { transform: scaleY(1) !important; }
+
+@media (min-width: 768px) {
+  html:not(.js-anim) .anat-unit:nth-child(1) { transform: translateY(-280px); }
+  html:not(.js-anim) .anat-unit:nth-child(2) { transform: translateY(-140px); }
+  html:not(.js-anim) .anat-unit:nth-child(3) { transform: translateY(0px); }
+  html:not(.js-anim) .anat-unit:nth-child(4) { transform: translateY(140px); }
+  html:not(.js-anim) .anat-unit:nth-child(5) { transform: translateY(280px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anat-spacer { height: auto; padding: 4rem 0; }
+  .anat-note { opacity: 1 !important; }
+  .anat-wire { transform: scaleX(1) !important; }
+  .anat-progress { transform: scaleY(1) !important; }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) {
+  .anat-unit:nth-child(1) { transform: translateY(-280px); }
+  .anat-unit:nth-child(2) { transform: translateY(-140px); }
+  .anat-unit:nth-child(3) { transform: translateY(0px); }
+  .anat-unit:nth-child(4) { transform: translateY(140px); }
+  .anat-unit:nth-child(5) { transform: translateY(280px); }
+}
+
+/* ---------- misc ---------- */
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+.text-outline {
+  -webkit-text-stroke: 1px currentColor;
+  -webkit-text-fill-color: transparent;
+  paint-order: stroke fill;
+}
+
+@keyframes atlas-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+
+.blink { animation: atlas-blink 1.6s steps(2, start) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .blink { animation: none; opacity: 1; }
+}

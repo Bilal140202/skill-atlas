@@ -1,0 +1,58 @@
+{
+  "date": "2026-09-27T01:51:27.929Z",
+  "target": "http://localhost:3000",
+  "runs": {
+    "desktopCold": {
+      "label": "desktop cold",
+      "loadMs": 471,
+      "lcp": 308,
+      "fcp": 308,
+      "ttfb": 40,
+      "domContentLoaded": 297,
+      "jsKB": 810,
+      "cssKB": 17,
+      "fontKB": 99,
+      "requests": 24,
+      "longTasksOver50ms": 0,
+      "longTasksDetail": [],
+      "dossierOpenToPaintMs": 22
+    },
+    "desktopRepeat": {
+      "label": "desktop repeat (warm)",
+      "loadMs": 531,
+      "lcp": 344,
+      "fcp": 344,
+      "ttfb": 39,
+      "domContentLoaded": 328,
+      "jsKB": 810,
+      "cssKB": 17,
+      "fontKB": 99,
+      "requests": 24,
+      "longTasksOver50ms": 0,
+      "longTasksDetail": [],
+      "dossierOpenToPaintMs": 28
+    },
+    "mobileThrottled": {
+      "label": "mobile throttled CPU",
+      "loadMs": 462,
+      "lcp": 160,
+      "fcp": 160,
+      "ttfb": 42,
+      "domContentLoaded": 84,
+      "jsKB": 810,
+      "cssKB": 17,
+      "fontKB": 99,
+      "requests": 24,
+      "longTasksOver50ms": 0,
+      "longTasksDetail": [],
+      "dossierOpenToPaintMs": 21
+    },
+    "mobile4xCPU": {
+      "label": "mobile 4x CPU throttle",
+      "wallMs": 3595,
+      "ttfb": 68,
+      "fcp": 580,
+      "loadMs": 1368
+    }
+  }
+}

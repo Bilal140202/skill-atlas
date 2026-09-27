@@ -1,0 +1,12 @@
+**Defect Report: SIGNAL/NOISE Portfolio (Desktop)**
+
+| Timestamp | Severity | Screen/Area | Observation | Likely Root Cause |
+| :--- | :--- | :--- | :--- | :--- |
+| **~0.5s - 1.0s** | **P2 (Visible Quality Problem)** | Full Screen / Boot Sequence | A solid, unstyled grey/white flash occurs between the initial boot bar and the main hero section rendering. It lacks the site's signature dark theme and creates a jarring visual "pop" before the content loads. | Missing or delayed application of background styles during the initial DOM paint / hydration phase. |
+| **~4.5s - 6.5s** | **P1 (Major Experience Defect)** | Hero Section / Waveform Tuner | As the user scrolls to "tune" the dial, the large hero text ("SIGNAL FROM NOISE.") and its accompanying amber waveform animation remain static and fully visible *behind* the incoming "Selected Transmissions" content. This causes severe visual clutter, overlapping text, and a broken parallax/scroll-jacking effect where old content fails to exit cleanly. | Incorrect z-indexing or a failure in the scroll-triggered exit animation logic for the hero container. The hero layer is likely set to `position: fixed` or `sticky` without a proper hide trigger. |
+| **~7.5s - 9.0s** | **P2 (Visible Quality Problem)** | Case Study Overlay (`ytagent`) | Upon opening the case study overlay, there is a noticeable layout shift/jump. The text blocks and technical specifications appear to "snap" into place rather than smoothly transitioning, and the initial frame shows misaligned grid elements before settling. | Unoptimized CSS transitions or a lack of `transform: translateZ(0)` / GPU acceleration on the overlay's entering elements. |
+| **~11.0s - 12.0s** | **P3 (Polish)** | Case Study Overlay (Internal Scroll) | While scrolling within the `ytagent` case study, the scroll progress indicator (the vertical line on the left) exhibits micro-stuttering and does not perfectly map 1:1 with smooth mouse-wheel scrolling. | Scroll event listener throttling issues or heavy re-painting of the SVG/Canvas element used for the progress bar. |
+
+**VERDICT:** The site delivers a highly creative and atmospheric experience, but it is currently undermined by a critical scrolling glitch (P1) that breaks the core "tuner" metaphor by causing messy content overlap, alongside an unpolished initial load state.
+
+**DEFECT COUNT:** 4
